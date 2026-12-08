@@ -25,7 +25,7 @@
     "vite": "^6.0.0"
   },
   "dependencies": {
-    "@app/frontend-app": "workspace:*",
+    "@app/frontend-app": "link:../../packages/frontend-app",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   }

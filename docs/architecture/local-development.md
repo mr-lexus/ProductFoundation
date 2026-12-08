@@ -75,6 +75,12 @@ An optional `--short-name` sets only the Web manifest short name; it defaults to
 | pnpm check:frontend-artifacts | Inspect existing outputs and effective Vite configuration |
 | pnpm test:frontend-artifacts | Rebuild and prove sequential/concurrent output isolation |
 | pnpm --filter @app/web test:pwa | Build same-origin production Web and run three browser smoke tests |
+| pnpm test:reference-browser | Retry a committed write from Chromium after dropping the first response |
+
+Web, Mobile and Desktop link directly to the shared frontend source. After adding a frontend
+module, build the shell as usual. After editing a shared contract, run
+`pnpm build:frontend-dependencies`. pnpm refreshes the installed workspace copies after
+`build:package`. Run `pnpm test:tooling` to verify both cases after a single installation.
 
 Web stays on port 1420. Preview ports are 4173/4174/4175 respectively. Strict ports
 prevent a native development page from accidentally sharing a Web worker origin.
@@ -84,7 +90,9 @@ Both add `check:frontend`. Desktop `dev`/`build` remain native Tauri operations.
 Install the test browser with `pnpm --filter @app/web exec playwright install chromium`
 (add `--with-deps` on Linux CI). If the download is unavailable and Chrome is already
 installed, `PLAYWRIGHT_CHANNEL=chrome` selects it using an isolated temporary profile.
-Browser smoke does not use a user's profile or require a backend/database.
+The PWA tests use a local test server. The durable-write test starts the real API, applies
+migrations to the dedicated PostgreSQL database in `TEST_DATABASE_URL`, and uses port 4175
+for Web preview. Leave that port free when running the test.
 
 PowerShell environment syntax differs from the Bash examples:
 

@@ -70,7 +70,8 @@ body {
   align-items: center;
 }
 
-.foundation-status-page__button {
+.foundation-status-page__button,
+.reference-probe__button {
   border: 0;
   border-radius: 12px;
   padding: 12px 16px;
@@ -80,7 +81,8 @@ body {
   cursor: pointer;
 }
 
-.foundation-status-page__button:disabled {
+.foundation-status-page__button:disabled,
+.reference-probe__button:disabled {
   opacity: 0.7;
   cursor: progress;
 }
@@ -88,6 +90,16 @@ body {
 .foundation-status-page__status {
   color: #cbd5e1;
   font-size: 0.95rem;
+}
+
+.reference-probe__hint {
+  margin: 12px 0;
+  color: #cbd5e1;
+}
+
+.reference-probe__result {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
 }
 
 .foundation-status-page__error {

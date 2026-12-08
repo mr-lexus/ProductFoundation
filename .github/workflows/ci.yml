@@ -147,6 +147,7 @@ jobs:
       - run: pnpm check:frontend-artifacts
       - run: pnpm --filter @app/web exec playwright install --with-deps chromium
       - run: pnpm --filter @app/web test:pwa
+      - run: pnpm test:reference-browser
       - run: pnpm smoke:api
       - run: pnpm smoke:compose
 

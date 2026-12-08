@@ -28,6 +28,8 @@ product domain, identity provider or design system.
 pnpm install --frozen-lockfile
 pnpm check
 TEST_DATABASE_URL=postgresql://... pnpm check:ci
+pnpm exec playwright install chromium
+TEST_DATABASE_URL=postgresql://... pnpm test:reference-browser
 pnpm build
 pnpm smoke:api
 pnpm smoke:compose

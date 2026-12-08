@@ -123,6 +123,35 @@ integrationTest(
       assert.deepEqual(first.body.ok && first.body.data, successfulInput);
       assert.deepEqual(replay.body.ok && replay.body.data, successfulInput);
 
+      const key = "probe-create-1";
+      const evolved = await executeRpcProcedure(
+        {
+          ...mutationContract,
+          outputSchema: z.object({
+            id: z.string().uuid(),
+            value: z.string(),
+            note: z.string().nullable().default(null)
+          })
+        },
+        () => assert.fail("A stored response must replay without executing the mutation"),
+        {
+          body: successfulInput,
+          contentType: "application/json",
+          idempotencyKey: key,
+          handlerInvoker: createIdempotentRpcHandlerInvoker({
+            idempotencyKey: key,
+            scope: globalScope,
+            store: idempotency
+          }),
+          logError: (error) => {
+            throw error;
+          },
+          signal: new AbortController().signal
+        }
+      );
+      assert.ok(evolved.body.ok);
+      assert.deepEqual(evolved.body.data, { ...successfulInput, note: null });
+
       const committed = await database.query<{ count: string }>(
         `SELECT count(*)::text AS count
          FROM platform.durable_rpc_mutation_probe

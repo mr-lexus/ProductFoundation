@@ -9,6 +9,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ### Changed
 
+- The [durable mutation example](./docs/architecture/reference-durable-flow.md) now covers
+  recovery from a lost HTTP response in Chromium and a tenant user's access to stored replies
+  after a grant is revoked.
+
 - Reframed the README around system invariants, shared frontend ownership, contract-first RPC,
   executable architecture, AI-assisted development constraints, and snapshot lifecycle trade-offs.
 - Added a shortest-path onboarding map, direct navigation through the durable reference flow, and
@@ -17,6 +21,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
   and navigation that preserves the selected language. `check:docs` verifies page pairs and links.
 
 ### Fixed
+
+- RPC clients now infer normalized output fields when newer schemas supply defaults for older
+  stored replies. Port the RPC types and run `pnpm check:types` and the API integration tests.
+- Shell builds now see rebuilt contracts and new shared frontend files after one installation.
+  Port the three shell links, lockfile and `syncInjectedDepsAfterScripts` in the workspace config.
+  Verify with `pnpm install --frozen-lockfile`, `pnpm test:tooling` and `pnpm test:frontend-artifacts`.
 
 - FSD architecture checks now resolve conventional and package self aliases, reject shared
   frontend TypeScript path aliases that could drift from the checker, and include regression tests.

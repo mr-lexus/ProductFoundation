@@ -225,7 +225,9 @@ pnpm dev:demo
    и его [регистрация](./apps/api/src/app/worker/create-outbox-handlers.ts).
 5. [Интеграционный тест HTTP/PostgreSQL](./apps/api/src/app/http/reference-durable-probe.integration.test.ts)
    и [smoke-тест Compose](./scripts/smoke-compose.mjs).
-6. [Объяснение всего пути](./docs/architecture/reference-durable-flow-RU.md).
+6. [Повтор из браузера после потери ответа](./tests/reference/lost-response.spec.mjs)
+   и [проверка доступа после отзыва разрешения](./apps/api/src/app/database/authorized-replay.integration.test.ts).
+7. [Объяснение всего пути](./docs/architecture/reference-durable-flow-RU.md).
 
 Пример можно удалить после появления первого реального сквозного сценария
 продукта с равноценным покрытием.

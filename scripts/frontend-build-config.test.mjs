@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -7,6 +8,18 @@ import {
   checkFrontendBuildConfig,
   checkNativeFrontendArtifacts
 } from "./check-frontend-artifacts.mjs";
+
+test("the three shells consume the live frontend and share its React runtime", () => {
+  const source = createRequire(new URL("../packages/frontend-app/package.json", import.meta.url));
+  for (const name of ["web", "mobile", "desktop"]) {
+    const shell = createRequire(new URL(`../apps/${name}/package.json`, import.meta.url));
+    assert.equal(
+      shell("./package.json").dependencies["@app/frontend-app"],
+      "link:../../packages/frontend-app"
+    );
+    for (const library of ["react", "react-dom"]) assert.equal(shell(library), source(library));
+  }
+});
 
 test("native artifact gate rejects workers, manifests and registration code", async () => {
   const directory = await mkdtemp(path.join(tmpdir(), "foundation-artifact-gate-"));

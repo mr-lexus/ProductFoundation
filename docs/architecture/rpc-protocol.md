@@ -118,6 +118,12 @@ transactional outbox and continue in a worker with a separate retry/lease policy
 
 ## Versioning
 
+A durable mutation can replay a response written by an earlier release. When adding an output
+field, test the current schema against a stored response that omits it. For example,
+`note: z.string().nullable().default(null)` reads a missing field as `null`. The client then
+receives `note: string | null`. The [integration test](../../apps/api/src/shared/application/durable-rpc-mutation.integration.test.ts)
+checks this transition by replaying the original command.
+
 Compatible changes within `v1` include:
 
 - a new optional input field;

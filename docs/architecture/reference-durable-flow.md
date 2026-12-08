@@ -27,6 +27,23 @@ The reference capability is global and is registered only when a database exists
 `DATA_SCOPE_MODE=global`. Tenant products use their own tenant-owned table with forced RLS and the
 negative tests described in `tenant-isolation.md`.
 
+## Recovery and authorization
+
+On the status page, open **Test a durable write** and select **Create probe**. The client
+retains the input and idempotency key in mutation state while the page is mounted.
+If the result is uncertain, **Retry the same probe** sends the original command.
+With a dedicated `TEST_DATABASE_URL` and Playwright Chromium installed, run
+`pnpm test:reference-browser`. The [browser test](../../tests/reference/lost-response.spec.mjs)
+drops the first response after the real API commits, compares both requests and results,
+and counts one probe and one outbox event in PostgreSQL.
+
+The [authorized replay example](../../apps/api/src/app/database/authorized-replay.integration.test.ts)
+shows how a tenant product can compose the existing transaction runner and idempotency store.
+It takes a verified user, locks the current grant before the ledger lookup in the same transaction,
+and binds the stored key to that user. A second authorized user in the same tenant gets a separate
+receipt. A revoked user gets `FORBIDDEN` on retry. The example runs in `pnpm test:integration`
+under a restricted PostgreSQL role. Products supply their own authentication and grant policy.
+
 ## Code path
 
 | Step | Owner |

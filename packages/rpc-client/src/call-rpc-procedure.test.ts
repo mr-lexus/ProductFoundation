@@ -168,6 +168,34 @@ test("RPC client distinguishes cancellation from a network error", async () => {
   );
 });
 
+test("RPC client returns normalized defaults as required output fields", async () => {
+  const defaultQuery = defineRpcProcedure({
+    id: "example.defaults",
+    inputSchema: z.object({}).strict(),
+    kind: "query",
+    method: "POST",
+    outputSchema: z.object({ value: z.string().nullable().default(null) }).strict(),
+    path: "/rpc/v1/example-defaults"
+  });
+  const result = await callRpcProcedure(
+    {
+      apiBaseUrl: "https://api.example.com",
+      fetch: async () =>
+        Response.json({
+          ok: true,
+          data: {},
+          meta: { requestId: "defaults-1", servedAt: "2026-07-15T00:00:00.000Z" }
+        })
+    },
+    defaultQuery,
+    {}
+  );
+  // The consumer sees the validated output, not the optional pre-parse input.
+  const normalized: string | null = result.data.value;
+  assert.equal(normalized, null);
+  assert.deepEqual(result.data, { value: null });
+});
+
 test("RPC client rejects output transforms that are unstable on the wire", async () => {
   const unstableQuery = defineRpcProcedure({
     id: "example.unstable",

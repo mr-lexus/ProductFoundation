@@ -1,3 +1,4 @@
+import { ReferenceProbeAction } from "../../../features/reference-probe";
 import { useSystemPingQuery } from "../../../features/system-ping";
 import type { FrontendPlatformConfig } from "../../../shared/config/platform";
 import { SystemStatusPanel } from "../../../widgets/system-status-panel";
@@ -37,6 +38,7 @@ export function FoundationStatusPage({ platform }: FoundationStatusPageProps) {
       ) : (
         <p className="foundation-status-page__status">Waiting for the first backend response...</p>
       )}
+      <ReferenceProbeAction />
     </section>
   );
 }

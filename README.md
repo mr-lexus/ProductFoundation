@@ -205,7 +205,9 @@ Read it in order:
    and [registration](./apps/api/src/app/worker/create-outbox-handlers.ts);
 5. [HTTP/PostgreSQL integration test](./apps/api/src/app/http/reference-durable-probe.integration.test.ts)
    and [Compose smoke](./scripts/smoke-compose.mjs);
-6. [flow explanation](./docs/architecture/reference-durable-flow.md).
+6. [Browser retry after a lost response](./tests/reference/lost-response.spec.mjs) and
+   [replay after access revocation](./apps/api/src/app/database/authorized-replay.integration.test.ts).
+7. [flow explanation](./docs/architecture/reference-durable-flow.md).
 
 Products can remove the reference capability after their first real vertical slice provides
 equivalent coverage.

@@ -61,7 +61,11 @@ export function assertRpcJsonValue(
   visit(value);
 }
 
-export function assertRpcWireValueStable<T>(schema: ZodSchema<T>, value: T, label: string): void {
+export function assertRpcWireValueStable<T>(
+  schema: ZodSchema<T, z.ZodTypeDef, unknown>,
+  value: T,
+  label: string
+): void {
   assertRpcJsonValue(value, label);
   const serialized = JSON.stringify(value);
   if (serialized === undefined) {
@@ -141,7 +145,7 @@ export interface RpcProcedureContract<TInput, TOutput> {
   readonly method: "POST";
   readonly path: `/rpc/v${number}/${string}`;
   readonly inputSchema: ZodSchema<TInput>;
-  readonly outputSchema: ZodSchema<TOutput>;
+  readonly outputSchema: ZodSchema<TOutput, z.ZodTypeDef, unknown>;
 }
 
 export function defineRpcProcedure<TInput, TOutput>(
@@ -151,7 +155,7 @@ export function defineRpcProcedure<TInput, TOutput>(
 }
 
 export function createRpcSuccessResponseSchema<TOutput>(
-  outputSchema: ZodSchema<TOutput>
+  outputSchema: ZodSchema<TOutput, z.ZodTypeDef, unknown>
 ): ZodSchema<RpcSuccessResponse<TOutput>> {
   return z.object({
     ok: z.literal(true),
